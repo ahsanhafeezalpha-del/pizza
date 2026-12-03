@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+/* ============================================================
+   🍕 Pizza Website Design Token System
+   Vibe: wood-fired, artisanal, warm-modern — Napoli meets editorial.
+   ============================================================ */
+
+:root {
+  /* ---- 1. Color primitives (raw palette) ---- */
+  /* Dough / Cream */
+  --dough-50:  #FFFBF5;
+  --dough-100: #FDF3E7;
+  --dough-200: #F7E7D3;
+  --dough-300: #EFD5B8;
+
+  /* Crust / Gold */
+  --crust-400: #F0B860;
+  --crust-500: #E8A33D;
+  --crust-600: #C9831F;
+
+  /* Tomato */
+  --tomato-500: #D9422A;
+  --tomato-600: #C0341C;
+  --tomato-700: #9E2A16;
+
+  /* Basil */
+  --basil-400: #6B8E5A;
+  --basil-500: #4F7942;
+  --basil-600: #3B5C31;
+
+  /* Char / Ink */
+  --char-900: #1A1512;
+  --char-800: #2A221D;
+  --char-700: #3D322B;
+  --char-500: #6B5D53;
+  --char-300: #A8988C;
+
+  /* Mozzarella */
+  --white: #FFFDF8;
+
+  /* ---- Semantic tokens ---- */
+  /* Backgrounds */
+  --bg-base:      var(--dough-50);
+  --bg-surface:   var(--white);
+  --bg-elevated:  var(--dough-100);
+  --bg-inverse:   var(--char-900);
+
+  /* Text */
+  --text-primary:   var(--char-900);
+  --text-secondary: var(--char-700);
+  --text-muted:     var(--char-500);
+  --text-on-accent: var(--white);
+
+  /* Accents */
+  --accent-primary:   var(--tomato-600);  /* CTA, links */
+  --accent-hover:     var(--tomato-700);
+  --accent-secondary: var(--basil-500);   /* fresh / veggie */
+  --accent-gold:      var(--crust-500);   /* highlights, ratings */
+
+  /* Borders */
+  --border-subtle: rgba(26, 21, 18, 0.08);
+  --border-strong: rgba(26, 21, 18, 0.16);
+  --border-accent: var(--tomato-600);
+
+  /* ---- 2. Typography ---- */
+  --font-display: var(--font-fraunces), "Instrument Serif", Georgia, serif;
+  --font-body:    var(--font-inter), "General Sans", system-ui, sans-serif;
+  --font-accent:  var(--font-caveat), cursive; /* hand-written menu notes */
+
+  /* Type scale (1.25 modular, base 16) */
+  --text-xs:   0.75rem;   /* 12 */
+  --text-sm:   0.875rem;  /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-lg:   1.125rem;  /* 18 */
+  --text-xl:   1.375rem;  /* 22 */
+  --text-2xl:  1.75rem;   /* 28 */
+  --text-3xl:  2.25rem;   /* 36 */
+  --text-4xl:  3rem;      /* 48 */
+  --text-5xl:  4rem;      /* 64 */
+  --text-6xl:  5.5rem;    /* 88 — hero only */
+
+  /* Line heights */
+  --leading-tight:  1.05;
+  --leading-snug:   1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* Tracking */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.08em;  /* overline labels */
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  /* ---- 3. Spacing (4px base) ---- */
+  --space-1:  0.25rem;  /* 4  */
+  --space-2:  0.5rem;   /* 8  */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.5rem;   /* 24 */
+  --space-6:  2rem;     /* 32 */
+  --space-7:  3rem;     /* 48 */
+  --space-8:  4rem;     /* 64 */
+  --space-9:  6rem;     /* 96 */
+  --space-10: 8rem;     /* 128 — section rhythm */
+
+  /* ---- 4. Radius & shape ---- */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   32px;
+  --radius-pill: 999px;
+  --radius-blob: 58% 42% 47% 53% / 43% 51% 49% 57%; /* signature artisanal blob */
+
+  /* ---- 5. Shadows (warm-tinted, never pure black) ---- */
+  --shadow-xs: 0 1px 2px rgba(26, 21, 18, 0.06);
+  --shadow-sm: 0 2px 8px rgba(26, 21, 18, 0.08);
+  --shadow-md: 0 8px 24px rgba(26, 21, 18, 0.10);
+  --shadow-lg: 0 16px 48px rgba(26, 21, 18, 0.14);
+  --shadow-glow: 0 8px 32px rgba(217, 66, 42, 0.25); /* tomato CTA hover */
+
+  /* ---- 6. Motion ---- */
+  --duration-fast:   140ms;
+  --duration-normal: 220ms;
+  --duration-slow:   380ms;
+
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* playful pops */
+
+  /* ---- 7. Layout & breakpoints ---- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-max: 1440px;
+
+  --gutter: var(--space-5);
+  --section-y: var(--space-10); /* vertical section rhythm */
+
+  /* ---- 8. Component tokens ---- */
+  /* Button — primary */
+  --btn-primary-bg:        var(--accent-primary);
+  --btn-primary-bg-hover:  var(--accent-hover);
+  --btn-primary-text:      var(--text-on-accent);
+  --btn-primary-radius:    var(--radius-pill);
+  --btn-primary-px:        var(--space-6);
+  --btn-primary-py:        var(--space-3);
+  --btn-primary-shadow:    var(--shadow-sm);
+
+  /* Card — menu item */
+  --card-bg:      var(--bg-surface);
+  --card-radius:  var(--radius-lg);
+  --card-padding: var(--space-5);
+  --card-border:  1px solid var(--border-subtle);
+  --card-shadow:  var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+
+  /* Input */
+  --input-bg:      var(--bg-surface);
+  --input-border:  1px solid var(--border-strong);
+  --input-radius:  var(--radius-md);
+  --input-px:      var(--space-4);
+  --input-py:      var(--space-3);
+  --input-focus-ring: 0 0 0 3px rgba(217, 66, 42, 0.25);
+
+  /* Badge / tag */
+  --badge-radius: var(--radius-pill);
+  --badge-bg:     var(--bg-elevated);
+  --badge-text:   var(--text-secondary);
+  --badge-px:     var(--space-3);
+  --badge-py:     var(--space-1);
+}
+
+/* Expose tokens to Tailwind utilities too */
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+
+  --color-dough-50:  var(--dough-50);
+  --color-dough-100: var(--dough-100);
+  --color-dough-200: var(--dough-200);
+  --color-dough-300: var(--dough-300);
+  --color-crust-400: var(--crust-400);
+  --color-crust-500: var(--crust-500);
+  --color-crust-600: var(--crust-600);
+  --color-tomato-500: var(--tomato-500);
+  --color-tomato-600: var(--tomato-600);
+  --color-tomato-700: var(--tomato-700);
+  --color-basil-400: var(--basil-400);
+  --color-basil-500: var(--basil-500);
+  --color-basil-600: var(--basil-600);
+  --color-char-900: var(--char-900);
+  --color-char-800: var(--char-800);
+  --color-char-700: var(--char-700);
+  --color-char-500: var(--char-500);
+  --color-char-300: var(--char-300);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-accent: var(--font-accent);
+}
+
+/* ---- Base ---- */
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---- Reusable pieces ---- */
+.overline {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.accent-hand {
+  font-family: var(--font-accent);
+  color: var(--accent-primary);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-radius: var(--btn-primary-radius);
+  padding: var(--btn-primary-py) var(--btn-primary-px);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--btn-primary-shadow);
+  transition: background var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-spring),
+              box-shadow var(--duration-normal) var(--ease-out);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--btn-primary-bg-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  background: transparent;
+  text-decoration: none;
+  transition: background var(--duration-normal) var(--ease-out);
+}
+.btn-ghost:hover { background: var(--bg-elevated); }
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-spring);
+}
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--badge-radius);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  padding: var(--badge-py) var(--badge-px);
+  font-size: var(--text-sm);
+}
+.badge-veggie { color: var(--accent-secondary); }
+
+.radius-blob { border-radius: var(--radius-blob); }
+
+.section { padding-top: var(--section-y); padding-bottom: var(--section-y); }
+.container { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---- Scroll-reveal animation ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance, 24px));
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- Professional footer ---- */
+.site-footer {
+  background: var(--bg-inverse);
+  color: rgba(255, 253, 248, 0.78);
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-7);
+  margin-top: var(--space-10);
+  border-top: 1px solid rgba(255, 253, 248, 0.08);
+}
+.site-footer__inner { max-width: var(--container-max); }
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+}
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+.footer-brand { max-width: 32ch; }
+.footer-brand__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-tight);
+}
+.footer-brand__name { color: var(--white); }
+.footer-tagline { margin: var(--space-1) 0 var(--space-3); color: var(--crust-400); font-size: var(--text-lg); }
+.footer-desc { color: rgba(255, 253, 248, 0.6); font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+
+.footer-col { display: flex; flex-direction: column; gap: var(--space-3); }
+.footer-heading { color: var(--crust-400); margin: 0; }
+.footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.footer-list a {
+  color: rgba(255, 253, 248, 0.72);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.footer-list a:hover { color: var(--white); }
+.footer-list li { color: rgba(255, 253, 248, 0.55); font-size: var(--text-sm); }
+
+.footer-rule { border-top: 1px solid rgba(255, 253, 248, 0.1); margin: var(--space-7) 0 var(--space-5); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 253, 248, 0.5);
+  font-size: var(--text-sm);
+}
+
+/* ---- Selling-page additions ---- */
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) auto 0;
+  max-width: 40rem;
+}
+.trust-strip li {
+  background: rgba(255, 253, 248, 0.08);
+  border: 1px solid rgba(255, 253, 248, 0.14);
+  border-radius: var(--radius-pill);
+  padding: var(--badge-py) var(--badge-px);
+  color: rgba(255, 253, 248, 0.85);
+  font-size: var(--text-sm);
+}
+
+.cta-band {
+  background: var(--bg-inverse);
+  color: var(--white);
+  text-align: center;
+}
+.cta-band h2 { color: var(--white); }
+.cta-band p { color: rgba(255, 253, 248, 0.72); }
